@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Roommate Cleaning Schedule</title>
+    <style>
+        
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fff4db 0%, #ffecb3 100%);
+            color: #4e342e;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #ff9800;
+            padding: 18px 30px;
+            color: white;
+            font-size: 30px;
+            font-weight: 700;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        header .home-btn {
+            background-color: #f57c00;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 0 3px 5px rgba(0,0,0,0.15);
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        header .home-btn:hover {
+            background-color: #e65100;
+            transform: scale(1.05);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto 60px;
+            padding: 0 20px 40px;
+            background: rgba(255, 255, 255, 0.75);
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(255, 152, 0, 0.3);
+        }
+
+        .top-nav {
+            margin-bottom: 30px;
+        }
+
+        .top-nav a {
+            text-decoration: none;
+            padding: 12px 22px;
+            background-color: #ffb74d;
+            color: white;
+            border-radius: 8px;
+            margin: 0 8px;
+            font-weight: 700;
+            font-size: 15px;
+            box-shadow: 0 3px 6px rgba(245, 124, 0, 0.5);
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            display: inline-block;
+        }
+        .top-nav a:hover {
+            background-color: #f57c00;
+            transform: scale(1.05);
+        }
+
+        .welcome {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #6d4c41;
+            font-weight: 600;
+        }
+
+        .roommates {
+            margin-bottom: 30px;
+            font-size: 17px;
+            font-weight: 700;
+            color: #6d4c41;
+        }
+        .roommates button {
+            background-color: #ffecb3;
+            border: 2px solid #ffb74d;
+            border-radius: 14px;
+            padding: 8px 18px;
+            margin: 6px 10px;
+            font-size: 15px;
+            color: #bf360c;
+            font-weight: 600;
+            cursor: default;
+            box-shadow: 0 2px 5px rgba(255, 183, 77, 0.7);
+            transition: background-color 0.3s ease;
+        }
+        .roommates button:hover {
+            background-color: #ffd95b;
+        }
+
+        .schedule {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 28px;
+        }
+
+        .day-box {
+            background-color: #fff8e1;
+            border: 3px solid #ffe082;
+            border-radius: 20px;
+            padding: 25px 30px;
+            width: 280px;
+            box-shadow: 0 8px 15px rgba(255, 183, 77, 0.35);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            text-align: left;
+            position: relative;
+        }
+
+        .day-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(255, 152, 0, 0.6);
+        }
+
+        .day-box h2 {
+            font-size: 1.6em;
+            color: #bf360c;
+            margin-bottom: 20px;
+            text-transform: capitalize;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.15);
+        }
+
+        .task-item {
+            background-color: #ffecb3;
+            padding: 14px 18px;
+            margin-bottom: 16px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 15px;
+            color: #5d4037;
+            font-weight: 600;
+            box-shadow: 0 3px 8px rgba(255, 183, 77, 0.4);
+            transition: background-color 0.3s ease;
+        }
+        .task-item:hover {
+            background-color: #ffdd4d;
+        }
+
+        .task-buttons a {
+            background-color: #ffb74d;
+            color: white;
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 10px;
+            margin-left: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: 0 3px 8px rgba(245, 124, 0, 0.6);
+            transition: background-color 0.3s ease, transform 0.15s ease;
+        }
+        .task-buttons a:hover {
+            background-color: #f57c00;
+            transform: scale(1.1);
+        }
+
+        .no-tasks {
+            color: #999;
+            font-style: italic;
+            font-size: 15px;
+            font-weight: 600;
+            text-align: center;
+            padding: 15px 0;
+            border: 2px dashed #ffb74d;
+            border-radius: 12px;
+            background: #fff3b0;
+            box-shadow: 0 3px 8px rgba(255, 191, 0, 0.3);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 720px) {
+            .container {
+                margin: 20px auto 40px;
+                padding: 0 15px 30px;
+            }
+
+            .day-box {
+                width: 100%;
+            }
+
+            .top-nav a {
+                margin: 8px 5px;
+                padding: 10px 16px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            header {
+                font-size: 24px;
+                padding: 18px 20px;
+                flex-direction: column;
+                gap: 12px;
+            }
+            header .home-btn {
+                font-size: 14px;
+                padding: 6px 16px;
+                border-radius: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="{% url 'schedule' %}" class="home-btn" aria-label="Go to Home">Home</a>
+        Roommate  Schedule
+    </header>
+
+    <div class="container">
+
+        <div class="top-nav">
+            {% if user.is_authenticated %}
+                <p class="welcome">Welcome, {{ user.username }}</p>
+                <a href="{% url 'add_entry' %}">Add Schedule</a>
+                <a href="{% url 'add_user' %}">Add Roommate</a>
+                <a href="{% url 'add_task' %}">Add New Task</a>
+                <a href="{% url 'logout' %}">Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+            {% endif %}
+        </div>
+
+        <div class="roommates">
+            <strong>Roommates:</strong><br>
+            {% for roommate in roommates %}
+                <button>{{ roommate.name }}</button>
+            {% endfor %}
+        </div>
+
+        <div class="schedule">
+            {% for day, entries in schedule.items %}
+                <div class="day-box">
+                    <h2>{{ day }}</h2>
+                    {% if entries %}
+                        {% for entry in entries %}
+                            <div class="task-item">
+                                
+                                <div> {{ entry.roommate.name }}-{{ entry.task.name }}</div>
+                                {% if user.is_authenticated %}
+                                    <div class="task-buttons">
+                                        <a href="{% url 'task_update' entry.id %}">Update</a>
+                                        <a href="{% url 'schedule_delete' entry.id %}">Delete</a>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="no-tasks">No tasks</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</body>
+</html>

@@ -1,3 +1,5 @@
+{% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,34 +15,40 @@
 
         header {
             background-color: #ff9800;
-            padding: 20px;
+            padding: 18px 30px;
             color: white;
-            font-size: 24px;
-            font-weight: bold;
-            text-align: center;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            font-size: 30px;
+            font-weight: 700;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
         }
 
-        .home-link {
-            position: absolute;
-            left: 20px;
-            top: 20px;
-            background-color: #ffffff;
-            color: #ff9800;
+        header .home-link {
+            background-color: #f57c00;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
             text-decoration: none;
-            padding: 8px 14px;
-            border-radius: 6px;
-            font-weight: bold;
-            transition: background-color 0.3s ease;
+            box-shadow: 0 3px 5px rgba(0,0,0,0.15);
+            transition: background-color 0.3s ease, transform 0.2s ease;
         }
 
-        .home-link:hover {
-            background-color: #ffe0b2;
+        header .home-link:hover {
+            background-color: #e65100;
+            transform: scale(1.05);
         }
 
         .container {
             width: 350px;
-            margin: 100px auto;
+            margin: 80px auto;
             padding: 30px;
             background-color: white;
             border-radius: 10px;
@@ -68,6 +76,7 @@
             margin-bottom: 15px;
             border: 1px solid #ccc;
             border-radius: 5px;
+            box-sizing: border-box;
         }
 
         button {
@@ -90,6 +99,8 @@
             color: red;
             font-size: 0.9em;
             margin-bottom: 10px;
+            list-style: none;
+            padding-left: 0;
         }
     </style>
 </head>
@@ -97,7 +108,7 @@
 
     <header>
         <a href="{% url 'schedule' %}" class="home-link">Home</a>
-         Roommate  Schedule Login
+        Roommate Schedule Login
     </header>
 
     <div class="container">

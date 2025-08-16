@@ -162,22 +162,37 @@
             background-color: #ffdd4d;
         }
 
+        .task-item p {
+            flex: 1 1 auto;
+            margin: 0;
+        }
+
+        .task-buttons {
+            display: flex;
+            flex-direction: column; /* stack vertically */
+            gap: 8px;
+            margin-left: auto;
+            min-width: 100px;
+        }
+
         .task-buttons a {
             background-color: #ffb74d;
             color: white;
             text-decoration: none;
-            padding: 8px 14px;
-            border-radius: 10px;
-            margin-left: 10px;
-            font-size: 14px;
-            font-weight: 700;
-            box-shadow: 0 3px 8px rgba(245, 124, 0, 0.6);
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 2px 5px rgba(245, 124, 0, 0.5);
             transition: background-color 0.3s ease, transform 0.15s ease;
+            white-space: nowrap;
+            text-align: center;
         }
         .task-buttons a:hover {
             background-color: #f57c00;
-            transform: scale(1.1);
+            transform: scale(1.05);
         }
+
 
         .no-tasks {
             color: #999;
@@ -242,13 +257,14 @@
                 <a href="{% url 'logout' %}">Logout</a>
             {% else %}
                 <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}">Register</a>
             {% endif %}
         </div>
 
         <div class="roommates">
             <strong>Roommates:</strong><br>
             {% for roommate in roommates %}
-                <button>{{ roommate.name }}</button>
+                <a href="{% url 'user_schedule' user_id=roommate.id %}"><button>{{ roommate.name }}</button><a/>
             {% endfor %}
         </div>
 
@@ -259,12 +275,16 @@
                     {% if entries %}
                         {% for entry in entries %}
                             <div class="task-item">
-                                
-                                <div> {{ entry.roommate.name }}-{{ entry.task.name }}</div>
+                                <p>
+                                    {{ entry.roommate.name }} - {{ entry.task.name }}
+                                    <strong>[{{ entry.status|capfirst }}]</strong>
+                                </p>
+
                                 {% if user.is_authenticated %}
                                     <div class="task-buttons">
                                         <a href="{% url 'task_update' entry.id %}">Update</a>
                                         <a href="{% url 'schedule_delete' entry.id %}">Delete</a>
+                                        <a href="{% url 'update_status' entry.id %}">Update Status</a>
                                     </div>
                                 {% endif %}
                             </div>

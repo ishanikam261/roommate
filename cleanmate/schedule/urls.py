@@ -1,4 +1,5 @@
 from django.urls import path
+from . import views
 from .views import (
     schedule_view, AddEntryView, AddUserView, AddTaskView,
     TaskUpdateView, TaskDeleteView
@@ -11,4 +12,7 @@ urlpatterns = [
     path('add_task/', AddTaskView.as_view(), name='add_task'),
     path('<int:pk>/update/', TaskUpdateView.as_view(), name='task_update'),  
     path('<int:pk>/delete/', TaskDeleteView.as_view(), name='schedule_delete'),
+    path('register/', views.register_view, name='register'),
+    path('update-status/<int:entry_id>/', views.update_status, name='update_status'),
+    path('schedule/<int:user_id>/', views.user_schedule, name='user_schedule'),
 ]

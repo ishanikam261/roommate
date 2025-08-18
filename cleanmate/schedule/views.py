@@ -1,5 +1,4 @@
 from django.shortcuts import render,redirect
-from django.contrib.auth import logout
 from django.shortcuts import get_object_or_404
 from django.urls import reverse_lazy
 from django.contrib.auth import login
@@ -105,9 +104,3 @@ def user_schedule(request, user_id):
     schedule = ScheduleEntry.objects.filter(roommate=roommate)
     return render(request, 'schedule/list.html', {'roommate': roommate, 'schedule': schedule})
 
-@login_required
-def logout_view(request):
-    if request.method == "POST":
-        logout(request)
-        return redirect('login')
-    return redirect('schedule') 

@@ -272,14 +272,10 @@
                 <a href="{% url 'add_user' %}">Add Roommate</a>
                 <a href="{% url 'add_task' %}">Add New Task</a>
                 <form method="get" action="{% url 'delete_user' %}" style="display:inline;">
-                   <button type="submit" class="link-style-btn">Delete Roommate</button>
+                    <button type="submit" class="link-style-btn">Delete Roommate</button>
                 </form>
 
-                <form method="post" action="{% url 'logout' %}" style="display:inline;">
-                    {% csrf_token %}
-                    <button type="submit" class="link-style-btn">Logout</button>
-                </form>
-
+                <a href="{% url 'logout' %}">Logout</a>
             {% else %}
                 <a href="{% url 'login' %}">Login</a>
                 <a href="{% url 'register' %}">Register</a>

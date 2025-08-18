@@ -81,8 +81,8 @@ def register_view(request):
         form = RegisterForm(request.POST)
         if form.is_valid():
             user = form.save()
-            login(request, user)  # optional: logs in after registration
-            return redirect('schedule')  # replace 'home' with your homepage URL name
+            login(request, user)  
+            return redirect('schedule') 
     else:
         form = RegisterForm()
     return render(request, 'register.html', {'form': form})

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Delete Task</title>
+    <style>
+        body {
+            background-color: #fef6e4;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 400px;
+            margin: 120px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            border: 2px solid #f87171;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.07);
+            text-align: center;
+        }
+
+        h2 {
+            color: #d32f2f;
+            margin-bottom: 15px;
+        }
+
+        p {
+            margin-bottom: 25px;
+            font-size: 1.05em;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #f87171;
+            color: white;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        button:hover {
+            background-color: #ef4444;
+        }
+
+        .cancel-link {
+            text-decoration: none;
+            color: #333;
+            padding: 10px 20px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            background-color: #f3f4f6;
+        }
+
+        .cancel-link:hover {
+            background-color: #e5e7eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Delete Task</h2>
+        <p>Are you sure you want to delete<br>
+        <strong>"{{ object }}"</strong>?</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit">Confirm</button>
+            <a href="{% url 'schedule' %}" class="cancel-link">Cancel</a>
+        </form>
+    </div>
+</body>
+</html>

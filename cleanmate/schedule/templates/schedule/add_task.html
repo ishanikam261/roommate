@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Add New Task</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #fff4db;
+            color: #4e342e;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: #fff8e1;
+            margin: 40px 20px;
+            padding: 30px 40px;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(255, 183, 77, 0.3);
+            max-width: 500px;
+            width: 100%;
+            text-align: left;
+        }
+
+        h1 {
+            color: #bf360c;
+            margin-bottom: 30px;
+            font-size: 28px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #6d4c41;
+        }
+
+        input[type="text"],
+        select,
+        textarea {
+            padding: 10px 14px;
+            margin-bottom: 20px;
+            border: 2px solid #ffb74d;
+            border-radius: 10px;
+            font-size: 16px;
+            color: #4e342e;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #f57c00;
+            box-shadow: 0 0 8px #f57c00;
+        }
+
+        .btn-submit {
+            background-color: #ffb74d;
+            border: none;
+            color: white;
+            font-weight: 700;
+            padding: 12px 0;
+            font-size: 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 10px rgba(245, 124, 0, 0.6);
+        }
+
+        .btn-submit:hover {
+            background-color: #f57c00;
+            transform: scale(1.05);
+        }
+
+        .back-link {
+            margin-top: 25px;
+            display: block;
+            text-align: center;
+            color: #bf360c;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+        .back-link:hover {
+            color: #f57c00;
+        }
+
+        /* Error styling */
+        .errorlist {
+            color: #d32f2f;
+            margin-top: -15px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Add New Task</h1>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {% for field in form %}
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                    <div class="errorlist">{{ field.errors }}</div>
+                {% endif %}
+            {% endfor %}
+            <button type="submit" class="btn-submit">Add Task</button>
+        </form>
+        <a href="{% url 'schedule' %}" class="back-link">← Back to Task List</a>
+    </div>
+</body>
+</html>

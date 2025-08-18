@@ -2,7 +2,7 @@ from django.urls import path
 from . import views
 from .views import (
     schedule_view, AddEntryView, AddUserView, AddTaskView,
-    TaskUpdateView, TaskDeleteView
+    TaskUpdateView, TaskDeleteView,LoginView,LogoutView
 )
 
 urlpatterns = [
@@ -16,6 +16,8 @@ urlpatterns = [
     path('register/', views.register_view, name='register'),
     path('update-status/<int:entry_id>/', views.update_status, name='update_status'),
     path('schedule/<int:user_id>/', views.user_schedule, name='user_schedule'),
+    path('login/', LoginView.as_view(), name='login'),
+    path('logout/', LogoutView.as_view(), name='logout'),
    
 
 ]

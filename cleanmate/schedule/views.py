@@ -5,9 +5,10 @@ from django.contrib.auth import login
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views.generic import CreateView, UpdateView, DeleteView
 from .models import ScheduleEntry, Day, Roommate
-from .forms import ScheduleEntryForm, UserForm, TaskForm,RegisterForm
-from django.views.decorators.http import require_GET
+from .forms import ScheduleEntryForm, UserForm, TaskForm,RegisterForm, LoginForm
+from django.views.generic.edit import FormView, View
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth import login, logout
 
 
 def schedule_view(request):
@@ -104,3 +105,20 @@ def user_schedule(request, user_id):
     schedule = ScheduleEntry.objects.filter(roommate=roommate)
     return render(request, 'schedule/list.html', {'roommate': roommate, 'schedule': schedule})
 
+
+class LoginView(FormView):
+    template_name = 'schedule/login.html'
+    form_class = LoginForm
+    success_url = reverse_lazy('schedule')
+
+    def form_valid(self, form):
+        user = form.get_user()
+        login(self.request, user)
+        return redirect(self.get_success_url())
+
+
+
+class LogoutView(View):
+    def get(self, request):
+        logout(request)
+        return redirect('login')

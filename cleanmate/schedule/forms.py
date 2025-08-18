@@ -1,6 +1,6 @@
 from django import forms
 from .models import ScheduleEntry, Roommate, Task
-from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.forms import UserCreationForm,AuthenticationForm
 from django.contrib.auth.models import User  
 
 
@@ -29,3 +29,7 @@ class TaskForm(forms.ModelForm):
     class Meta:
         model = Task
         fields = ['name']
+        
+class LoginForm(AuthenticationForm):
+    username = forms.CharField()
+    password = forms.CharField(widget=forms.PasswordInput)

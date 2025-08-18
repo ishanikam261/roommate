@@ -238,6 +238,23 @@
                 border-radius: 8px;
             }
         }
+        .link-style-btn {
+    background-color: #ffb74d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 22px;
+    font-weight: 700;
+    font-size: 15px;
+    box-shadow: 0 3px 6px rgba(245, 124, 0, 0.5);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    cursor: pointer;
+}
+.link-style-btn:hover {
+    background-color: #f57c00;
+    transform: scale(1.05);
+}
+
     </style>
 </head>
 <body>
@@ -254,6 +271,10 @@
                 <a href="{% url 'add_entry' %}">Add Schedule</a>
                 <a href="{% url 'add_user' %}">Add Roommate</a>
                 <a href="{% url 'add_task' %}">Add New Task</a>
+                <form method="get" action="{% url 'delete_user' %}" style="display:inline;">
+    <button type="submit" class="link-style-btn">Delete Roommate</button>
+</form>
+
                 <a href="{% url 'logout' %}">Logout</a>
             {% else %}
                 <a href="{% url 'login' %}">Login</a>
@@ -265,7 +286,11 @@
             <strong>Roommates:</strong><br>
             {% for roommate in roommates %}
                 <a href="{% url 'user_schedule' user_id=roommate.id %}"><button>{{ roommate.name }}</button><a/>
+                  
             {% endfor %}
+           
+
+            
         </div>
 
         <div class="schedule">

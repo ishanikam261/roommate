@@ -30,7 +30,28 @@ class AddUserView(LoginRequiredMixin, CreateView):
     form_class = UserForm
     template_name = 'schedule/add_user.html'
     success_url = reverse_lazy('schedule')
+    
+    
 
+
+def delete_user(request):
+    if request.method == "POST":
+        user_id = request.POST.get("user_id")
+        roommate = get_object_or_404(Roommate, id=user_id)
+        roommate.delete()
+        return redirect('schedule')
+
+    
+    roommates = Roommate.objects.all()
+    return render(request, 'schedule/delete_user.html', {'roommates': roommates})
+
+
+class DeleteUserView(LoginRequiredMixin, DeleteView):
+    model = Roommate
+    form_class = UserForm
+    template_name = 'schedule/delete_user.html'
+    success_url = reverse_lazy('schedule')
+    
 
 class AddTaskView(LoginRequiredMixin, CreateView):
     model = ScheduleEntry 

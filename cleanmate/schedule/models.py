@@ -28,7 +28,7 @@ class ScheduleEntry(models.Model):
     roommate = models.ForeignKey(Roommate, on_delete=models.CASCADE)
     task = models.ForeignKey(Task, on_delete=models.CASCADE)
     day = models.ForeignKey(Day, on_delete=models.CASCADE)
-    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='pending')  # ✅ NEW
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='pending')  
 
     def __str__(self):
         return f"{self.roommate.name} - {self.task.name} on {self.day.name} [{self.status}]"

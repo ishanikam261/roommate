@@ -1,4 +1,5 @@
 from django.shortcuts import render,redirect
+from django.contrib.auth import logout
 from django.shortcuts import get_object_or_404
 from django.urls import reverse_lazy
 from django.contrib.auth import login
@@ -6,6 +7,8 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views.generic import CreateView, UpdateView, DeleteView
 from .models import ScheduleEntry, Day, Roommate
 from .forms import ScheduleEntryForm, UserForm, TaskForm,RegisterForm
+from django.views.decorators.http import require_GET
+from django.contrib.auth.decorators import login_required
 
 
 def schedule_view(request):
@@ -33,7 +36,7 @@ class AddUserView(LoginRequiredMixin, CreateView):
     
     
 
-
+@login_required
 def delete_user(request):
     if request.method == "POST":
         user_id = request.POST.get("user_id")
@@ -84,6 +87,7 @@ def register_view(request):
         form = RegisterForm()
     return render(request, 'register.html', {'form': form})
 
+@login_required
 def update_status(request, entry_id):
     entry = get_object_or_404(ScheduleEntry, id=entry_id)
     if request.method == 'POST':
@@ -95,8 +99,14 @@ def update_status(request, entry_id):
         form = ScheduleEntryForm(instance=entry)
     return render(request, 'schedule/update_status.html', {'form': form})
 
-
+@login_required
 def user_schedule(request, user_id):
     roommate = get_object_or_404(Roommate, id=user_id)
     schedule = ScheduleEntry.objects.filter(roommate=roommate)
     return render(request, 'schedule/list.html', {'roommate': roommate, 'schedule': schedule})
+
+@login_required
+@require_GET
+def logout_view(request):
+    logout(request)
+    return redirect('login')

@@ -106,7 +106,8 @@ def user_schedule(request, user_id):
     return render(request, 'schedule/list.html', {'roommate': roommate, 'schedule': schedule})
 
 @login_required
-@require_GET
 def logout_view(request):
-    logout(request)
-    return redirect('login')
+    if request.method == "POST":
+        logout(request)
+        return redirect('login')
+    return redirect('schedule') 

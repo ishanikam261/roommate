@@ -1,10 +1,11 @@
 from django.shortcuts import render,redirect
+from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
 from django.urls import reverse_lazy
 from django.contrib.auth import login
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views.generic import CreateView, UpdateView, DeleteView
-from .models import ScheduleEntry, Day, Roommate
+from .models import ScheduleEntry, Day, Roommate,Task
 from .forms import ScheduleEntryForm, UserForm, TaskForm,RegisterForm, LoginForm
 from django.views.generic.edit import FormView, View
 from django.contrib.auth.decorators import login_required
@@ -81,24 +82,32 @@ def register_view(request):
         form = RegisterForm(request.POST)
         if form.is_valid():
             user = form.save()
-            login(request, user)  
-            return redirect('schedule') 
+            login(request, user)
+        return redirect('schedule')
     else:
         form = RegisterForm()
     return render(request, 'register.html', {'form': form})
 
 @login_required
 def update_status(request, entry_id):
-    entry = get_object_or_404(ScheduleEntry, id=entry_id)
-    if request.method == 'POST':
-        form = ScheduleEntryForm(request.POST, instance=entry)
-        if form.is_valid():
-            form.save()
-            return redirect('schedule')  
-    else:
-        form = ScheduleEntryForm(instance=entry)
-    return render(request, 'schedule/update_status.html', {'form': form})
+    entry = ScheduleEntry.objects.get(id=entry_id)
 
+    if request.method == 'POST':
+        roommate_id = request.POST.get('roommate')
+        day_id = request.POST.get('day')
+        task_name = request.POST.get('task')
+
+        entry.roommate_id = roommate_id
+        entry.day_id = day_id
+
+       
+        task_obj, created = Task.objects.get_or_create(name=task_name)
+        entry.task = task_obj
+
+        entry.save()
+        return HttpResponse(status=200)
+
+    return HttpResponse(status=405)
 @login_required
 def user_schedule(request, user_id):
     roommate = get_object_or_404(Roommate, id=user_id)

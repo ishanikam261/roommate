@@ -8,7 +8,7 @@ from .models import ScheduleEntry, Day, Roommate
 from .forms import ScheduleEntryForm, UserForm, TaskForm,RegisterForm, LoginForm
 from django.views.generic.edit import FormView, View
 from django.contrib.auth.decorators import login_required
-from django.contrib.auth import login, logout
+from django.contrib.auth import  logout
 
 
 def schedule_view(request):
